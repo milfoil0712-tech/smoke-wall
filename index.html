@@ -5,7 +5,7 @@
 </style><link rel="apple-touch-icon" href="./9BBCAA32-7EF5-40B3-A6AB-622763607602.png?v=20261218">
 <link rel="icon" type="image/png" href="./9BBCAA32-7EF5-40B3-A6AB-622763607602.png?v=20261218">
 </head><body>
-<header><strong>DAIZEN WORKS</strong><h1>防煙垂れ壁割付</h1><small>有限会社 大善硝子店　v1.3</small></header>
+<header><strong>DAIZEN WORKS</strong><h1>防煙垂れ壁割付</h1><small>有限会社 大善硝子店　v1.5</small></header>
 <main>
 <section class="no-print"><h2>開口寸法・割付</h2><div class="grid">
 <label class="field" style="grid-column:1/-1"><span class="req">メーカー</span><div class="unit"><select id="maker"><option value="ishii" selected>石井式</option><option value="other">その他</option></select></div></label>
@@ -14,17 +14,17 @@
 <label class="field"><span class="req">全体 H（金物 上端〜下端）</span><div class="unit"><input id="h" type="number" inputmode="decimal" min="1" value="500"><b>mm</b></div></label>
 <label class="field"><span class="req">ガラス枚数</span><div class="unit"><input id="n" type="number" inputmode="numeric" min="1" max="100" step="1" value="3"><b>枚</b></div></label>
 <label class="field"><span>突き合わせ目地</span><div class="unit"><input id="j" type="number" inputmode="decimal" min="0" value="8"><b>mm</b></div></label>
-<label class="field"><span>壁際クリアランス（片側）</span><div class="unit"><input id="e" type="number" inputmode="decimal" min="0" value="8"><b>mm</b></div></label>
+<label class="field"><span>壁際クリアランス（片側）</span><div class="unit"><input id="e" type="number" inputmode="decimal" min="0" value="10"><b>mm</b></div></label>
 <label class="field" id="hcField" hidden><span class="req">H控え（合計）</span><div class="unit"><input id="hc" type="number" inputmode="decimal" min="0" step="0.1" placeholder="実測"><b>mm</b></div></label>
 </div><p class="note" id="makerRule">石井式：金物の上端〜下端のHから30mm引いた寸法がガラスH。</p><div class="buttons"><button class="btn secondary" id="reset">初期値</button><button class="btn" id="calc">寸法決定</button></div><div id="err" class="error" role="alert"></div></section>
-<section id="frontSection" hidden><h2>正面割付図</h2><div class="canvas-scroll"><canvas id="front" aria-label="防煙垂れ壁 正面割付図"></canvas></div><p class="note">重量は縦ワイヤー6.8mm換算の概算。上下金物・目地は視認性のため強調。寸法値を優先。</p></section>
+<section id="frontSection" hidden><h2>正面割付図</h2><div class="canvas-scroll"><canvas id="front" aria-label="防煙垂れ壁 正面割付図"></canvas></div><p class="note">赤字の重量は縦ワイヤー6.8mm換算の概算。上下金物・目地は視認性のため強調。寸法値を優先。</p></section>
 <div id="out" hidden>
 <section><h2>ガラス割付結果</h2><div class="result"><small>各ガラス出来寸法（mm）</small><strong id="size"></strong><b id="count"></b></div><div class="stats"><div class="stat">1枚重量（6.8mm換算）<b id="weight"></b></div><div class="stat">壁際の実際の隙間（片側）<b id="wall"></b></div><div class="stat">H控え（合計）<b id="deduct"></b></div><div class="stat">切捨ての余り合計<b id="rem"></b></div></div><p class="warning" id="status"></p><p class="note" id="formula"></p></section>
 <section><h2>金物・手配数量</h2><table><thead><tr><th>品名</th><th>寸法・数量</th></tr></thead><tbody id="hardware"></tbody></table><p class="note">上下チャンネルは壁間 W を基準とした参考長さ。切断・継ぎ・端部クリアランスは現物に合わせる。</p><details style="margin-top:12px"><summary>吊り金物の割付位置（左壁から）</summary><table><tbody id="positions"></tbody></table><p class="note">目地・壁際の中央を仮芯とした参考値。</p></details></section>
 <section class="no-print"><h2>保存・共有</h2><button class="btn" id="print">印刷・PDF保存</button><p class="note">iPhone：印刷画面からPDFを開き、共有して保存・LINE送信できます。直接LINE送信は未実装。</p></section>
 </div><div class="footer">© DAIZEN GLASS</div></main>
 <script>
-const $=id=>document.getElementById(id), ids=['w','h','n','j','e','hc'],defaults=[3000,500,3,8,8,''];const GLASS_T=6.8;let current;
+const $=id=>document.getElementById(id), ids=['w','h','n','j','e','hc'],defaults=[3000,500,3,8,10,''];const GLASS_T=6.8;let current;
 function fmt(n){return Number.isFinite(n)?(+n.toFixed(2)).toLocaleString('ja-JP'):'—'}
 function compute(v){
 const {w,h,n,j,e,maker,makerName}=v;
@@ -61,19 +61,25 @@ function drawFront(d){
     const weightLabel=d.weight===null?'— kg':fmt(d.weight)+' kg';
     g.fillStyle='#ffffffd9';g.fillRect(mx-Math.min(pane-4,75)/2,my-23,Math.min(pane-4,75),46);
     txt(g,String(k+1),mx,my-11,13,'#23465a');
-    txt(g,weightLabel,mx,my+10,12,'#123d57');
+    txt(g,weightLabel,mx,my+10,12,'#b92323');
     txt(g,fmt(d.gw),mx,y+hh+19,13,'#075fa6');
     if(k<d.n-1){
       const jointX=xx+pane+gap/2;
       metal(g,jointX-1,y,2,hh);
-      line(g,jointX,y-7,jointX,y-20,'#b92323',.9);
-      txt(g,fmt(d.j),jointX,y-28,13,'#b92323');
+      line(g,jointX,y-7,jointX,y-20,'#075fa6',.9);
+      txt(g,fmt(d.j),jointX,y-28,13,'#075fa6');
     }
+  }
+  // Both wall clearances: actual equal clearances after rounding the glass width.
+  const leftGap=x+edge/2,rightGap=x+ww-edge/2;
+  for(const gapX of [leftGap,rightGap]){
+    line(g,gapX,y-7,gapX,y-20,'#075fa6',.9);
+    txt(g,fmt(d.wall),gapX,y-28,13,'#075fa6');
   }
   metal(g,x+edge/2-1,y,2,hh);metal(g,x+ww-edge/2-1,y,2,hh);
   metal(g,x,y,ww,up);metal(g,x,y+hh-low,ww,low);
   txt(g,'各ガラス W（mm）',cw/2,y+hh+37,11,'#526e7e');
-  txt(g,'赤数字：目地 '+fmt(d.j)+' mm  ／  壁際 '+fmt(d.wall)+' mm（片側）',cw/2,y+hh+55,11,'#526e7e');
+  txt(g,'青：目地 '+fmt(d.j)+' mm  ／  壁際 '+fmt(d.wall)+' mm（片側）',cw/2,y+hh+55,11,'#526e7e');
   txt(g,'ガラスH '+(d.gh===null?'未確定':fmt(d.gh)+' mm')+' ／ '+d.makerName,cw/2,y+hh+71,11,'#526e7e');
 }
 function updateMaker(){
@@ -84,5 +90,6 @@ function updateMaker(){
 function render(){try{let v={};ids.forEach(id=>v[id]=$(id).value.trim()===''?(id==='hc'?null:NaN):Number($(id).value));v.maker=$('maker').value;v.makerName=$('otherMaker').value;const d=compute(v);current=d;$('err').textContent='';$('out').hidden=false;$('frontSection').hidden=false;$('size').textContent=fmt(d.gw)+' × '+(d.gh===null?'H未確定':fmt(d.gh));$('count').textContent=fmt(d.n)+' 枚 ／ '+d.makerName;$('weight').textContent=d.weight===null?'—':fmt(d.weight)+' kg';$('wall').textContent=fmt(d.wall)+' mm';$('deduct').textContent=d.hc===null?'未入力':fmt(d.hc)+' mm';$('rem').textContent=fmt(d.rem)+' mm';$('status').textContent=d.hc===null?'H控えを実測入力するとガラスHが確定します。幅は計算済みです。':'割付・原寸の参考計算。吊り金物が入る隙間、実際の施工条件・認定仕様・支持金物・固定下地を切断前に確認してください。';$('formula').textContent='W＝（全体W − 壁際×2 − 目地×（枚数−1））÷枚数、切捨て。H＝全体H − '+(d.maker==='ishii'?'30mm':'H控え')+'、切捨て。余りは左右壁際に均等配分。';$('hardware').innerHTML=[['ガラス',fmt(d.n)+'枚'],['T字吊り金物',fmt(d.n-1)+'本'],['L字吊り金物','2本'],['上部チャンネル',fmt(d.w)+' mm 基準'],['下部化粧チャンネル',fmt(d.w)+' mm 基準']].map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>').join('');$('positions').innerHTML=d.pos.map((p,k)=>'<tr><td>'+(k===0?'左 L字':k===d.pos.length-1?'右 L字':'T字 '+k)+'</td><td>'+fmt(p)+' mm</td></tr>').join('');$('print').disabled=d.gh===null;drawFront(d);}catch(e){$('err').textContent=e.message;$('out').hidden=true;$('frontSection').hidden=true;current=null}}
 $('calc').onclick=render;$('reset').onclick=()=>{ids.forEach((id,k)=>$(id).value=defaults[k]);$('maker').value='ishii';$('otherMaker').value='';updateMaker();render()};ids.forEach(id=>$(id).addEventListener('input',render));$('maker').addEventListener('change',()=>{updateMaker();render()});$('otherMaker').addEventListener('input',render);$('print').onclick=()=>{if(current&&current.gh!==null)window.print()};updateMaker();render();
 </script></body></html>
+
 
 
