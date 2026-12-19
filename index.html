@@ -1,11 +1,13 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#102c43"><meta name="apple-mobile-web-app-capable" content="yes"><title>防煙垂れ壁割付 | DAIZEN WORKS</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#102c43"><meta name="apple-mobile-web-app-capable" content="yes"><title>防煙垂れ壁割付 | DAIZEN WORKS</title>
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#edf2f7;color:#142d42;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:14px}main{max-width:840px;margin:auto;padding:16px 12px 40px}header{padding:22px 16px 16px;text-align:center;background:#102c43;color:white}header strong{font-size:23px;font-style:italic;letter-spacing:1px}header h1{margin:7px 0 2px;font-size:21px}header small{color:#b9d5e7}section{background:white;border:1px solid #d7e1eb;border-radius:16px;margin:0 0 12px;padding:16px;box-shadow:0 3px 12px #173b5810}h2{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:block;font-size:12px;font-weight:700;color:#465f72}.field>span{display:block;margin-bottom:5px}.req{color:#b92323}.unit{position:relative}.unit input,.unit select{width:100%;border:1px solid #cad6e0;border-radius:9px;background:#f8fafc;padding:11px 35px 11px 12px;font-size:19px;font-weight:700;color:#102c43;min-width:0;appearance:none}.unit select{padding-right:12px;font-size:17px;appearance:auto}.unit b{position:absolute;right:10px;top:15px;font-size:11px;color:#6d8190;pointer-events:none}.unit input:focus,.unit select:focus{outline:2px solid #147ac1;border-color:transparent}.btn{font:inherit;font-weight:750;border:0;border-radius:10px;padding:14px;width:100%;background:#17669c;color:white;cursor:pointer;font-size:16px}.btn.secondary{background:#e7eff6;color:#163d58}.btn:disabled{opacity:.45;cursor:not-allowed}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.note{color:#637587;font-size:11px;line-height:1.65;margin:8px 0 0}.warning{color:#9b3d0a;background:#fff4df;padding:10px 12px;border-radius:9px;font-size:12px;line-height:1.6;margin:10px 0 0}.error{color:#b41621;font-weight:700;margin-top:8px}.result{border-left:4px solid #147ac1;background:#f0f7fd;padding:14px;border-radius:10px;margin-bottom:10px;text-align:center}.result strong{font-size:clamp(25px,6.2vw,37px);color:#075fa6;display:block;font-variant-numeric:tabular-nums}.result small{color:#527086}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:#f2f5f8;padding:9px;border-radius:8px;text-align:center;color:#506579;font-size:11px}.stat b{display:block;color:#183e58;font-size:18px;margin-top:3px}.canvas-scroll{overflow-x:auto;border-radius:10px;background:#f5f7fa;border:1px solid #e0e6ee}canvas{display:block;width:100%;height:auto}.canvas-scroll canvas{width:var(--drawing-width,100%);min-width:100%}details summary{cursor:pointer;font-weight:750;color:#183e58}details .grid{margin-top:12px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px 4px;text-align:left;border-bottom:1px solid #e3eaf0}th{color:#637587;font-size:11px}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}.footer{text-align:center;color:#738696;font-size:11px;padding:8px}.print-only{display:none}@media print{body{background:white}header{background:white;color:#142d42;padding:8px}header small{color:#53677b}main{padding:0;max-width:none}section{box-shadow:none;break-inside:avoid;padding:9px;margin:0 0 8px}.no-print{display:none!important}.print-only{display:block}canvas{max-width:100%!important;width:100%!important;min-width:0!important}.canvas-scroll{overflow:visible}.warning{background:white;border:1px solid #aaa}.footer{display:none}}
+/* iPhone: ピンチ・ダブルタップによる誤操作ズームを防止。スクロールは維持。 */
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 </style><link rel="apple-touch-icon" href="./9BBCAA32-7EF5-40B3-A6AB-622763607602.png?v=20261218">
 <link rel="icon" type="image/png" href="./9BBCAA32-7EF5-40B3-A6AB-622763607602.png?v=20261218">
 </head><body>
-<header><strong>DAIZEN WORKS</strong><h1>防煙垂れ壁割付</h1><small>有限会社 大善硝子店　v1.5</small></header>
+<header><strong>DAIZEN WORKS</strong><h1>防煙垂れ壁割付</h1><small>有限会社 大善硝子店　v1.6</small></header>
 <main>
 <section class="no-print"><h2>開口寸法・割付</h2><div class="grid">
 <label class="field" style="grid-column:1/-1"><span class="req">メーカー</span><div class="unit"><select id="maker"><option value="ishii" selected>石井式</option><option value="other">その他</option></select></div></label>
@@ -24,6 +26,15 @@
 <section class="no-print"><h2>保存・共有</h2><button class="btn" id="print">印刷・PDF保存</button><p class="note">iPhone：印刷画面からPDFを開き、共有して保存・LINE送信できます。直接LINE送信は未実装。</p></section>
 </div><div class="footer">© DAIZEN GLASS</div></main>
 <script>
+// iOS Safari が viewport の拡大制限を無視する場合にも対策する。
+for(const type of ['gesturestart','gesturechange']){
+  document.addEventListener(type,event=>event.preventDefault(),{passive:false});
+}
+document.addEventListener('touchmove',event=>{
+  if(event.touches.length>1 && event.cancelable)event.preventDefault();
+},{passive:false});
+
+
 const $=id=>document.getElementById(id), ids=['w','h','n','j','e','hc'],defaults=[3000,500,3,8,10,''];const GLASS_T=6.8;let current;
 function fmt(n){return Number.isFinite(n)?(+n.toFixed(2)).toLocaleString('ja-JP'):'—'}
 function compute(v){
