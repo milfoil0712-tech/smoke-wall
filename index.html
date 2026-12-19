@@ -4,20 +4,63 @@
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#edf2f7;color:#142d42;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;font-size:14px}main{max-width:840px;margin:auto;padding:16px 12px 40px}header{padding:22px 16px 16px;text-align:center;background:#102c43;color:white}header strong{font-size:23px;font-style:italic;letter-spacing:1px}header h1{margin:7px 0 2px;font-size:21px}header small{color:#b9d5e7}section{background:white;border:1px solid #d7e1eb;border-radius:16px;margin:0 0 12px;padding:16px;box-shadow:0 3px 12px #173b5810}h2{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:block;font-size:12px;font-weight:700;color:#465f72}.field>span{display:block;margin-bottom:5px}.req{color:#b92323}.unit{position:relative}.unit input,.unit select{width:100%;border:1px solid #cad6e0;border-radius:9px;background:#f8fafc;padding:11px 35px 11px 12px;font-size:19px;font-weight:700;color:#102c43;min-width:0;appearance:none}.unit select{padding-right:12px;font-size:17px;appearance:auto}.unit b{position:absolute;right:10px;top:15px;font-size:11px;color:#6d8190;pointer-events:none}.unit input:focus,.unit select:focus{outline:2px solid #147ac1;border-color:transparent}.btn{font:inherit;font-weight:750;border:0;border-radius:10px;padding:14px;width:100%;background:#17669c;color:white;cursor:pointer;font-size:16px}.btn.secondary{background:#e7eff6;color:#163d58}.btn:disabled{opacity:.45;cursor:not-allowed}.buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.note{color:#637587;font-size:11px;line-height:1.65;margin:8px 0 0}.warning{color:#9b3d0a;background:#fff4df;padding:10px 12px;border-radius:9px;font-size:12px;line-height:1.6;margin:10px 0 0}.error{color:#b41621;font-weight:700;margin-top:8px}.result{border-left:4px solid #147ac1;background:#f0f7fd;padding:14px;border-radius:10px;margin-bottom:10px;text-align:center}.result strong{font-size:clamp(25px,6.2vw,37px);color:#075fa6;display:block;font-variant-numeric:tabular-nums}.result small{color:#527086}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{background:#f2f5f8;padding:9px;border-radius:8px;text-align:center;color:#506579;font-size:11px}.stat b{display:block;color:#183e58;font-size:18px;margin-top:3px}.canvas-scroll{overflow-x:auto;border-radius:10px;background:#f5f7fa;border:1px solid #e0e6ee}canvas{display:block;width:100%;height:auto}.canvas-scroll canvas{width:var(--drawing-width,100%);min-width:100%}details summary{cursor:pointer;font-weight:750;color:#183e58}details .grid{margin-top:12px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{padding:8px 4px;text-align:left;border-bottom:1px solid #e3eaf0}th{color:#637587;font-size:11px}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}.footer{text-align:center;color:#738696;font-size:11px;padding:8px}.print-only{display:none}@media print{body{background:white}header{background:white;color:#142d42;padding:8px}header small{color:#53677b}main{padding:0;max-width:none}section{box-shadow:none;break-inside:avoid;padding:9px;margin:0 0 8px}.no-print{display:none!important}.print-only{display:block}canvas{max-width:100%!important;width:100%!important;min-width:0!important}.canvas-scroll{overflow:visible}.warning{background:white;border:1px solid #aaa}.footer{display:none}}
 /* iPhone: ピンチ・ダブルタップによる誤操作ズームを防止。スクロールは維持。 */
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
+/* 枚数・目地・壁際クリアランス：手入力＋ステッパー */
+.stepper-field{display:flex;flex-direction:column;justify-content:flex-end;min-width:0}
+.stepper-field>label{display:block;margin-bottom:5px}
+.stepper{display:grid;grid-template-columns:clamp(30px,9.5vw,44px) minmax(0,1fr) clamp(30px,9.5vw,44px);gap:4px;align-items:stretch}
+.stepper input{width:100%;min-width:0;min-height:48px;padding:9px 2px;border:1px solid #cad6e0;border-radius:9px;background:#f8fafc;color:#102c43;font:inherit;font-size:19px;font-weight:750;text-align:center;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.stepper input:focus{outline:2px solid #147ac1;border-color:transparent}
+.stepper button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:48px;padding:0;border:1px solid #cad6e0;border-radius:9px;background:#e7eff6;color:#163d58;font:700 25px/1 system-ui,sans-serif;cursor:pointer;touch-action:pan-x pan-y}
+.stepper button:active{background:#17669c;color:#fff}
+/* v1.8：スマホで余白を詰める。印刷レイアウトは変更しない。 */
+@media screen{
+  main{padding:7px 7px 22px}
+  header{padding:8px 8px 7px;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 9px}
+  header strong{font-size:15px;letter-spacing:.4px}
+  header h1{font-size:19px;margin:0}
+  header small{flex-basis:100%;font-size:10px;line-height:1.3}
+  section{padding:9px 10px;margin-bottom:7px;border-radius:11px}
+  h2{margin:0 0 6px;font-size:15px}
+  .grid{gap:6px 8px;align-items:end}
+  .field{font-size:12px;line-height:1.25}
+  .field>span,.stepper-field>label{margin-bottom:3px}
+  .unit input,.unit select{height:44px;min-height:44px;padding:7px 28px 7px 8px;font-size:18px;border-radius:7px}
+  .unit select{padding-right:8px;font-size:16px}
+  .unit b{right:7px;top:50%;transform:translateY(-50%);font-size:10px}
+  .stepper{gap:3px;grid-template-columns:clamp(32px,10vw,44px) minmax(0,1fr) clamp(32px,10vw,44px)}
+  .stepper input,.stepper button{min-height:44px;border-radius:7px}
+  .stepper input{padding:6px 1px;font-size:19px}
+  .stepper button{font-size:23px}
+  .buttons{gap:6px;margin-top:6px}
+  .btn{min-height:44px;padding:8px 6px;border-radius:8px;font-size:15px}
+  .note{margin:4px 0 0;line-height:1.4}
+  .error{margin-top:5px}
+  .error:empty{display:none}
+  .warning{margin-top:5px;padding:7px 8px;line-height:1.45}
+  .result{padding:8px;margin-bottom:6px;border-radius:8px}
+  .stats{gap:5px}
+  .stat{padding:6px 3px}
+  .stat b{margin-top:2px;font-size:17px}
+  .canvas-scroll{border-radius:7px}
+  th,td{padding:5px 3px}
+  details{margin-top:7px!important}
+  .footer{padding:4px}
+}
 </style><link rel="apple-touch-icon" href="./9BBCAA32-7EF5-40B3-A6AB-622763607602.png?v=20261218">
 <link rel="icon" type="image/png" href="./9BBCAA32-7EF5-40B3-A6AB-622763607602.png?v=20261218">
 </head><body>
-<header><strong>DAIZEN WORKS</strong><h1>防煙垂れ壁割付</h1><small>有限会社 大善硝子店　v1.6</small></header>
+<header><strong>DAIZEN WORKS</strong><h1>防煙垂れ壁割付</h1><small>有限会社 大善硝子店　v1.8</small></header>
 <main>
 <section class="no-print"><h2>開口寸法・割付</h2><div class="grid">
-<label class="field" style="grid-column:1/-1"><span class="req">メーカー</span><div class="unit"><select id="maker"><option value="ishii" selected>石井式</option><option value="other">その他</option></select></div></label>
+<label class="field"><span class="req">メーカー</span><div class="unit"><select id="maker"><option value="ishii" selected>石井式</option><option value="other">その他</option></select></div></label>
+<div class="field stepper-field"><label for="n"><span class="req">ガラス枚数（枚）</span></label><div class="stepper"><button type="button" data-step-field="n" data-step-delta="-1" aria-label="ガラス枚数を1減らす">−</button><input id="n" type="number" inputmode="numeric" min="1" max="100" step="1" value="3"><button type="button" data-step-field="n" data-step-delta="1" aria-label="ガラス枚数を1増やす">＋</button></div></div>
 <label class="field" id="otherMakerField" hidden><span>メーカー名</span><div class="unit"><input id="otherMaker" type="text" placeholder="メーカー名"></div></label>
+<label class="field" id="hcField" hidden><span class="req">H控え（合計）</span><div class="unit"><input id="hc" type="number" inputmode="decimal" min="0" step="0.1" placeholder="実測"><b>mm</b></div></label>
 <label class="field"><span class="req">全体 W（壁〜壁）</span><div class="unit"><input id="w" type="number" inputmode="decimal" min="1" value="3000"><b>mm</b></div></label>
 <label class="field"><span class="req">全体 H（金物 上端〜下端）</span><div class="unit"><input id="h" type="number" inputmode="decimal" min="1" value="500"><b>mm</b></div></label>
-<label class="field"><span class="req">ガラス枚数</span><div class="unit"><input id="n" type="number" inputmode="numeric" min="1" max="100" step="1" value="3"><b>枚</b></div></label>
-<label class="field"><span>突き合わせ目地</span><div class="unit"><input id="j" type="number" inputmode="decimal" min="0" value="8"><b>mm</b></div></label>
-<label class="field"><span>壁際クリアランス（片側）</span><div class="unit"><input id="e" type="number" inputmode="decimal" min="0" value="10"><b>mm</b></div></label>
-<label class="field" id="hcField" hidden><span class="req">H控え（合計）</span><div class="unit"><input id="hc" type="number" inputmode="decimal" min="0" step="0.1" placeholder="実測"><b>mm</b></div></label>
+<div class="field stepper-field"><label for="j">突き合わせ目地（mm）</label><div class="stepper"><button type="button" data-step-field="j" data-step-delta="-1" aria-label="突き合わせ目地を1減らす">−</button><input id="j" type="number" inputmode="decimal" min="0" value="8"><button type="button" data-step-field="j" data-step-delta="1" aria-label="突き合わせ目地を1増やす">＋</button></div></div>
+<div class="field stepper-field"><label for="e">壁際クリアランス（片側・mm）</label><div class="stepper"><button type="button" data-step-field="e" data-step-delta="-1" aria-label="壁際クリアランスを1減らす">−</button><input id="e" type="number" inputmode="decimal" min="0" value="10"><button type="button" data-step-field="e" data-step-delta="1" aria-label="壁際クリアランスを1増やす">＋</button></div></div>
 </div><p class="note" id="makerRule">石井式：金物の上端〜下端のHから30mm引いた寸法がガラスH。</p><div class="buttons"><button class="btn secondary" id="reset">初期値</button><button class="btn" id="calc">寸法決定</button></div><div id="err" class="error" role="alert"></div></section>
 <section id="frontSection" hidden><h2>正面割付図</h2><div class="canvas-scroll"><canvas id="front" aria-label="防煙垂れ壁 正面割付図"></canvas></div><p class="note">赤字の重量は縦ワイヤー6.8mm換算の概算。上下金物・目地は視認性のため強調。寸法値を優先。</p></section>
 <div id="out" hidden>
@@ -36,6 +79,23 @@ document.addEventListener('touchmove',event=>{
 
 
 const $=id=>document.getElementById(id), ids=['w','h','n','j','e','hc'],defaults=[3000,500,3,8,10,''];const GLASS_T=6.8;let current;
+// 1枚・1mmずつ増減。現在の入力イベントを再利用して図と結果を即時更新。
+function stepValue(input,delta){
+  const raw=input.valueAsNumber;
+  const min=input.min===''?-Infinity:Number(input.min);
+  const max=input.max===''?Infinity:Number(input.max);
+  let next=(Number.isFinite(raw)?raw:0)+delta;
+  if(input.id==='n')next=Math.round(next);
+  next=Math.min(max,Math.max(min,next));
+  return String(Number(next.toFixed(8)));
+}
+document.querySelectorAll('[data-step-field]').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const input=$(button.dataset.stepField);
+    input.value=stepValue(input,Number(button.dataset.stepDelta));
+    input.dispatchEvent(new Event('input',{bubbles:true}));
+  });
+});
 function fmt(n){return Number.isFinite(n)?(+n.toFixed(2)).toLocaleString('ja-JP'):'—'}
 function compute(v){
 const {w,h,n,j,e,maker,makerName}=v;
