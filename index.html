@@ -50,7 +50,7 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 </style><link rel="apple-touch-icon" href="./9BBCAA32-7EF5-40B3-A6AB-622763607602.png?v=20261218">
 <link rel="icon" type="image/png" href="./9BBCAA32-7EF5-40B3-A6AB-622763607602.png?v=20261218">
 </head><body>
-<header><strong>DAIZEN WORKS</strong><h1>防煙垂れ壁割付</h1><small>有限会社 大善硝子店　v1.11</small></header>
+<header><strong>DAIZEN WORKS</strong><h1>防煙垂れ壁割付</h1><small>有限会社 大善硝子店　v1.12</small></header>
 <main>
 <section class="no-print"><h2>開口寸法・割付</h2><div class="grid">
 <label class="field"><span class="req">メーカー</span><div class="unit"><select id="maker"><option value="ishii" selected>石井式</option><option value="teijin">TEIJIN かるかべ</option><option value="other">その他</option></select></div></label>
@@ -64,7 +64,7 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}
 <div class="field stepper-field"><label for="j">突き合わせ目地（mm）</label><div class="stepper"><button type="button" data-step-field="j" data-step-delta="-1" aria-label="突き合わせ目地を1減らす">−</button><input id="j" type="number" inputmode="decimal" min="0" value="8"><button type="button" data-step-field="j" data-step-delta="1" aria-label="突き合わせ目地を1増やす">＋</button></div></div>
 <div class="field stepper-field"><label for="e">壁際クリアランス（片側・mm）</label><div class="stepper"><button type="button" data-step-field="e" data-step-delta="-1" aria-label="壁際クリアランスを1減らす">−</button><input id="e" type="number" inputmode="decimal" min="0" value="10"><button type="button" data-step-field="e" data-step-delta="1" aria-label="壁際クリアランスを1増やす">＋</button></div></div>
 </div><p class="note" id="makerRule">石井式：金物の上端〜下端のHから30mm引いた寸法がガラスH。</p><div class="buttons"><button class="btn secondary" id="reset">初期値</button><button class="btn" id="calc">寸法決定</button></div><div id="err" class="error" role="alert"></div></section>
-<section id="productInfo" hidden><details><summary>TEIJIN かるかべ 製品・部材情報</summary><p>不燃シート製防煙垂れ壁・パネルタイプ。グラスファイバー製シート、アルミ枠。現場設定：真物W1503、壁際各15、目地3mm。</p><p>アルミ部材の正式品番・定尺・切断控えは施工要領書で確認。</p><a href="https://karukabe.jp/" target="_blank" rel="noopener">メーカー公式サイト</a></details></section><section id="frontSection" hidden><h2>正面割付図</h2><div class="canvas-scroll"><canvas id="front" aria-label="防煙垂れ壁 正面割付図"></canvas></div><p class="note" id="drawingNote">赤字の重量は縦ワイヤー6.8mm換算の概算。上下金物・目地は視認性のため強調。寸法値を優先。</p></section>
+<section id="productInfo" hidden><details><summary>TEIJIN かるかべ 製品・部材情報</summary><p>不燃シート製防煙垂れ壁・パネルタイプ。グラスファイバー製シート、アルミ枠。現場設定：真物W1503mm、壁際初期値各15mm、目地初期値3mm（調整可）。</p><p>アルミ部材の正式品番・定尺・切断控えは施工要領書で確認。</p><a href="https://karukabe.jp/" target="_blank" rel="noopener">メーカー公式サイト</a></details></section><section id="frontSection" hidden><h2>正面割付図</h2><div class="canvas-scroll"><canvas id="front" aria-label="防煙垂れ壁 正面割付図"></canvas></div><p class="note" id="drawingNote">赤字の重量は縦ワイヤー6.8mm換算の概算。上下金物・目地は視認性のため強調。寸法値を優先。</p></section>
 <div id="out" hidden>
 <section><h2>割付結果</h2><div class="result"><small id="sizeLabel">各ガラス出来寸法（mm）</small><strong id="size"></strong><b id="count"></b><p id="fullPanelInfo" class="note" hidden></p></div><div class="stats"><div class="stat" id="weightStat"><span id="weightLabel">1枚重量（6.8mm換算）</span><b id="weight"></b></div><div class="stat">壁際の実際の隙間（片側）<b id="wall"></b></div><div class="stat"><span id="deductLabel">H控え（合計）</span><b id="deduct"></b></div><div class="stat">切捨ての余り合計<b id="rem"></b></div></div><p class="warning" id="status"></p><p class="note" id="formula"></p></section>
 <section><h2>金物・手配数量</h2><table><thead><tr><th>品名</th><th>寸法・数量</th></tr></thead><tbody id="hardware"></tbody></table><p class="note" id="hardwareNote">上下チャンネルは壁間 W を基準とした参考長さ。切断・継ぎ・端部クリアランスは現物に合わせる。</p><details id="positionsDetails" style="margin-top:12px"><summary>吊り金物の割付位置（左壁から）</summary><table><tbody id="positions"></tbody></table><p class="note">目地・壁際の中央を仮芯とした参考値。</p></details></section>
@@ -101,7 +101,7 @@ document.querySelectorAll('[data-step-field]').forEach(button=>{
 function fmt(n){return Number.isFinite(n)?(+n.toFixed(2)).toLocaleString('ja-JP'):'—'}
 function compute(v){
 const {w,h,maker,makerName}=v;
-const teijin=maker==='teijin',j=teijin?3:v.j,e=teijin?15:v.e;
+const teijin=maker==='teijin',j=v.j,e=v.e;
 const hc=maker==='ishii'?30:teijin?0:v.hc;
 if([w,h,j,e].some(x=>!Number.isFinite(x))||(!teijin&&!Number.isFinite(v.n)))throw Error('寸法をすべて入力してください。');
 if(w<=0||h<=0||j<0||e<0)throw Error('入力寸法を確認してください。');
@@ -191,15 +191,15 @@ function drawFront(d){
   txt(g,'青：目地 '+fmt(d.j)+' mm  ／  壁際 '+fmt(d.wall)+' mm（片側）',cw/2,y+hh+55,11,'#526e7e');
   txt(g,(teijin?'かるかべH ':'ガラスH ')+(d.gh===null?'未確定':fmt(d.gh)+' mm')+' ／ '+d.makerName,cw/2,y+hh+71,11,'#526e7e');
 }
-let previousMaker='ishii', ordinaryClearance={j:8,e:10}, ordinaryH=500, ordinaryHc='',teijinH=800;
+let previousMaker='ishii', ordinaryClearance={j:8,e:10}, ordinaryH=500, ordinaryHc='',teijinH=800,teijinClearance={j:3,e:15};
 function updateMaker(){
  const maker=$('maker').value,other=maker==='other',teijin=maker==='teijin',wasTeijin=previousMaker==='teijin';
  if(teijin&&!wasTeijin){
    ordinaryClearance={j:$('j').value,e:$('e').value};
    ordinaryH=$('h').value;ordinaryHc=$('hc').value;
-   $('j').value=3;$('e').value=15;$('h').value=teijinH;$('hc').value='';
+   $('j').value=teijinClearance.j;$('e').value=teijinClearance.e;$('h').value=teijinH;$('hc').value='';
  }else if(!teijin&&wasTeijin){
-   teijinH=$('h').value;
+   teijinH=$('h').value;teijinClearance={j:$('j').value,e:$('e').value};
    $('j').value=ordinaryClearance.j;$('e').value=ordinaryClearance.e;
    $('h').value=ordinaryH;$('hc').value=ordinaryHc;
  }
@@ -211,11 +211,7 @@ function updateMaker(){
  $('hcField').hidden=!other;
  $('hcLabel').textContent='H控え（合計）';
  $('hLabel').textContent=teijin?'H原寸（手配寸法）':'全体 H（金物 上端〜下端）';
- ['j','e'].forEach(id=>{
-   $(id).disabled=teijin;
-   document.querySelectorAll('[data-step-field="'+id+'"]').forEach(button=>button.disabled=teijin);
- });
- $('makerRule').textContent=teijin?'TEIJIN かるかべ：真物1503mm優先または均等割。壁際は各15mm、目地は各3mm。':other?'その他：H控え（上部の逃げ＋下端の底厚等の合計）を実測入力してください。':'石井式：金物の上端〜下端のHから30mm引いた寸法がガラスH。';
+ $('makerRule').textContent=teijin?'TEIJIN かるかべ：真物1503mm優先または均等割。壁際の初期値は各15mm、目地の初期値は3mm（調整可）。':other?'その他：H控え（上部の逃げ＋下端の底厚等の合計）を実測入力してください。':'石井式：金物の上端〜下端のHから30mm引いた寸法がガラスH。';
 }
 function render(){try{
  let v={};
@@ -239,7 +235,7 @@ function render(){try{
  $('rem').textContent=fmt(d.rem)+' mm';
  $('drawingNote').textContent=teijin?'かるかべの割付模式図。寸法値を優先。金物形状・重量は未設定。':'赤字の重量は縦ワイヤー6.8mm換算の概算。上下金物・目地は視認性のため強調。寸法値を優先。';
  $('status').textContent=teijin?'Hは入力した原寸です。端部の加工可能な最小幅、認定仕様・納まり・専用金物は手配前に確認してください。':(d.hc===null?'H控えを実測入力するとガラスHが確定します。幅は計算済みです。':'割付・原寸の参考計算。吊り金物が入る隙間、実際の施工条件・認定仕様・支持金物・固定下地を切断前に確認してください。');
- $('formula').textContent=teijin?'端部W＝全体W − 15×2 − 3×（枚数−1） − 1503×（枚数−1）、1mm単位で切捨て。余りは左右壁際に均等配分。H＝入力原寸。':'W＝（全体W − 壁際×2 − 目地×（枚数−1））÷枚数、切捨て。H＝全体H − '+(d.maker==='ishii'?'30mm':'H控え')+'、切捨て。余りは左右壁際に均等配分。';
+ $('formula').textContent=teijin?'端部W＝全体W − '+fmt(d.e)+'×2 − '+fmt(d.j)+'×（枚数−1） − 1503×（枚数−1）、1mm単位で切捨て。余りは左右壁際に均等配分。H＝入力原寸。':'W＝（全体W − 壁際×2 − 目地×（枚数−1））÷枚数、切捨て。H＝全体H − '+(d.maker==='ishii'?'30mm':'H控え')+'、切捨て。余りは左右壁際に均等配分。';
  const rows=teijin?[...(d.fullCount?[['真物パネル',fmt(TEIJIN_FULL_W)+' × '+fmt(d.gh)+' mm ／ '+fmt(d.fullCount)+'枚']]:[]),...(d.cutWidth===null?[]:[[side+'パネル',fmt(d.cutWidth)+' × '+fmt(d.gh)+' mm ／ 1枚']]),['合計',fmt(d.n)+'枚'],['専用金物','未設定']]:[['ガラス',fmt(d.n)+'枚'],['T字吊り金物',fmt(d.n-1)+'本'],['L字吊り金物','2本'],['上部チャンネル',fmt(d.w)+' mm 基準'],['下部化粧チャンネル',fmt(d.w)+' mm 基準']];
  if(teijin){
  if(d.mode==='equal'){
@@ -258,7 +254,7 @@ function render(){try{
  $('print').disabled=d.gh===null;drawFront(d);
 }catch(e){$('autoCount').value='—';$('err').textContent=e.message;$('out').hidden=true;$('frontSection').hidden=true;current=null}}
 
-$('calc').onclick=render;$('reset').onclick=()=>{previousMaker='ishii';teijinH=800;$('cutSide').value='right';$('mode').value='end';ids.forEach((id,k)=>$(id).value=defaults[k]);$('maker').value='ishii';$('otherMaker').value='';updateMaker();render()};ids.forEach(id=>$(id).addEventListener('input',render));$('maker').addEventListener('change',()=>{updateMaker();render()});$('cutSide').addEventListener('change',render);$('mode').addEventListener('change',()=>{updateMaker();render()});$('otherMaker').addEventListener('input',render);$('print').onclick=()=>{if(current&&current.gh!==null)window.print()};updateMaker();render();
+$('calc').onclick=render;$('reset').onclick=()=>{previousMaker='ishii';teijinH=800;teijinClearance={j:3,e:15};$('cutSide').value='right';$('mode').value='end';ids.forEach((id,k)=>$(id).value=defaults[k]);$('maker').value='ishii';$('otherMaker').value='';updateMaker();render()};ids.forEach(id=>$(id).addEventListener('input',render));$('maker').addEventListener('change',()=>{updateMaker();render()});$('cutSide').addEventListener('change',render);$('mode').addEventListener('change',()=>{updateMaker();render()});$('otherMaker').addEventListener('input',render);$('print').onclick=()=>{if(current&&current.gh!==null)window.print()};updateMaker();render();
 </script></body></html>
 
 
